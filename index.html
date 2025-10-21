@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Essay Writing – Whiteboard</title>
+  <style>
+    body {
+      background: #dcdcdc;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 50px;
+    }
+    .whiteboard {
+      width: 960px;
+      background: #ffffff;
+      border: 30px solid #c0c0c0;
+      border-radius: 12px;
+      box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      transform: perspective(1000px) rotateX(1deg);
+      position: relative;
+    }
+    .section {
+      margin-bottom: 40px;
+      border-bottom: 6px solid black;
+      padding-bottom: 15px;
+    }
+    h2 {
+      color: #0074a8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon { width: 28px; height: 28px; }
+    p, li { font-size: 16px; line-height: 1.6; color: #333; }
+    ul, ol { padding-left: 20px; }
+
+    .hint {
+      font-size: 13px;
+      color: #555;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .highlight-yellow { background-color: #fff89a; }
+    .highlight-blue { background-color: #a7e0ff; }
+    .highlight-green { background-color: #b4f8c8; }
+    .highlight-pink { background-color: #ffc6ff; }
+    .highlight-orange { background-color: #ffd6a5; }
+
+    .highlight-yellow, .highlight-blue, .highlight-green, .highlight-pink, .highlight-orange {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #005b96;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .button:hover { transform: scale(1.05); background-color: #0090d1; }
+
+    .dialogue-box {
+      position: fixed;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(5px);
+      padding: 30px;
+      border: 2px solid #0074a8;
+      border-radius: 12px;
+      max-width: 600px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      display: none;
+    }
+    .dialogue-box.show { display: block; opacity: 1; }
+    .close-btn {
+      float: right; cursor: pointer; font-size: 18px; color: #444; background: #eee;
+      padding: 4px 10px; border-radius: 6px; margin-top: -10px;
+    }
+
+    @media (max-width: 768px) {
+      .whiteboard { width: 90%; padding: 20px; border-width: 15px; }
+      p, li { font-size: 14px; }
+    }
+  </style>
+  <script>
+    const chalkSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d6318b1b1.mp3?filename=chalk-on-blackboard-6873.mp3");
+    function toggleBox(id) {
+      const box = document.getElementById(id);
+      if (box.classList.contains("show")) {
+        box.classList.remove("show");
+        setTimeout(() => (box.style.display = "none"), 500);
+      } else {
+        box.style.display = "block";
+        setTimeout(() => box.classList.add("show"), 10);
+        chalkSound.currentTime = 0;
+        chalkSound.play().catch(() => {});
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="whiteboard">
+
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/emoji/48/calendar-emoji.png"/> Date</h2>
+      <p>21 October 2025</p>
+    </div>
+
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/emoji/48/open-book-emoji.png"/> Topic</h2>
+      <p>Essay Writing – Narrative, Descriptive, Argumentative</p>
+    </div>
+
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/color/48/goals--v1.png"/> Lesson Objectives (SWBAT)</h2>
+      <ul>
+        <li>Identify the <span class="highlight-blue" onclick="toggleBox('objPurpose')">purpose and structure</span> of narrative, descriptive, and argumentative essays.</li>
+        <li>Distinguish between <span class="highlight-green" onclick="toggleBox('objDistinguish')">storytelling, opinion, and sensory detail</span>.</li>
+      </ul>
+    </div>
+
+    <div id="objPurpose" class="dialogue-box"><span class="close-btn" onclick="toggleBox('objPurpose')">✖</span><p>📘 Each essay type has its own job — a narrative tells a story, a descriptive paints a picture, and an argumentative convinces or persuades.</p></div>
+    <div id="objDistinguish" class="dialogue-box"><span class="close-btn" onclick="toggleBox('objDistinguish')">✖</span><p>🧠 “Storytelling” is imaginative and emotional; “opinion” is logical and supported by reasons; “sensory detail” helps the reader see, hear, and feel what’s happening.</p></div>
+
+    <div class="section">
+      <h2>⏱️ PDN (Please Do Now)</h2>
+      <ol>
+        <li>What’s the difference between a fact and an opinion?</li>
+        <li>What are the five senses?</li>
+        <li>What must every story include?</li>
+      </ol>
+      <p class="hint">💡 Think about how stories use both facts (truths) and opinions (beliefs or feelings) to make writing interesting!</p>
+    </div>
+
+    <div class="section">
+      <h2>👀 See It</h2>
+      <p>Open <span class="highlight-yellow">Google Classroom</span> to view today’s essay examples and sentence starters.</p>
+    </div>
+
+    <div class="section">
+      <h2>🧩 Name It</h2>
+      <p>Define these key terms:</p>
+      <ul>
+        <li>Introduction</li>
+        <li>Body</li>
+        <li>Conclusion</li>
+        <li>Descriptive language</li>
+        <li>Plot</li>
+        <li>Argument</li>
+        <li>Opinion</li>
+      </ul>
+      <p class="hint">💡 These are the “building blocks” of any essay — know what each one does!</p>
+    </div>
+
+    <div class="section">
+      <h2>❓ Do It</h2>
+      <p>In pairs, complete this table:</p>
+      <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%; text-align: left;">
+        <tr style="background-color: #a7e0ff;">
+          <th>Essay Type</th>
+          <th>Purpose</th>
+          <th>Key Features</th>
+        </tr>
+        <tr>
+          <td>Narrative</td>
+          <td>Tell a story</td>
+          <td>Characters, setting, conflict, plot</td>
+        </tr>
+        <tr>
+          <td>Descriptive</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Argumentative</td>
+          <td></td>
+          <td></td>
+        </tr>
+      </table>
+      <p class="hint">💡 Each essay type has a <span class="highlight-pink" onclick="toggleBox('doitHint')">different goal</span> — that’s why they use different techniques!</p>
+    </div>
+
+    <div id="doitHint" class="dialogue-box"><span class="close-btn" onclick="toggleBox('doitHint')">✖</span><p>🎯 A narrative entertains, a descriptive helps visualize, and an argumentative aims to change the reader’s mind.</p></div>
+
+    <div class="section">
+      <h2>🔁 Do It Again</h2>
+      <p>Choose one essay type and plan it:</p>
+      <ul>
+        <li><strong>Narrative:</strong> Write a plot outline (<span class="highlight-yellow" onclick="toggleBox('narrativeOutline')">who, what, when, where, conflict</span>).</li>
+        <li><strong>Descriptive:</strong> Choose a topic and list 3 <span class="highlight-green" onclick="toggleBox('senseDetails')">sensory details</span> per sense.</li>
+        <li><strong>Argumentative:</strong> Pick a topic and write 2 reasons to support your opinion.</li>
+      </ul>
+    </div>
+
+    <div id="narrativeOutline" class="dialogue-box"><span class="close-btn" onclick="toggleBox('narrativeOutline')">✖</span><p>🧩 These five questions help you build your story’s backbone:<br><strong>Who</strong> – the characters,<br><strong>What</strong> – the main event,<br><strong>When</strong> – the time or moment,<br><strong>Where</strong> – the setting,<br><strong>Conflict</strong> – the main problem or challenge.</p></div>
+
+    <div id="senseDetails" class="dialogue-box"><span class="close-btn" onclick="toggleBox('senseDetails')">✖</span><p>👂👁️👃 Taste, touch, smell, sight, and sound — all five senses bring writing to life! Use descriptive words that help readers imagine being there.</p></div>
+
+    <div class="section">
+      <h2>📝 Independent Practice</h2>
+      <p>Write one full essay (150–200 words). Choose one:</p>
+      <ul>
+        <li>A <span class="highlight-yellow" onclick="toggleBox('ipNarrative')">narrative</span> about a surprising event.</li>
+        <li>A <span class="highlight-green" onclick="toggleBox('ipDescriptive')">descriptive</span> piece about your favourite memory.</li>
+        <li>An <span class="highlight-pink" onclick="toggleBox('ipArgumentative')">argumentative</span> essay: “Should phones be allowed at school?”</li>
+      </ul>
+      <p class="hint">💡 Remember: start with a clear introduction, give details in your body, and end with a strong conclusion!</p>
+    </div>
+
+    <div id="ipNarrative" class="dialogue-box"><span class="close-btn" onclick="toggleBox('ipNarrative')">✖</span><p>📖 A narrative essay tells a story with a clear beginning, middle, and end. It uses emotions and action to keep readers interested.</p></div>
+    <div id="ipDescriptive" class="dialogue-box"><span class="close-btn" onclick="toggleBox('ipDescriptive')">✖</span><p>🎨 A descriptive essay paints a picture with words — it focuses on the senses and vivid imagery to bring moments to life.</p></div>
+    <div id="ipArgumentative" class="dialogue-box"><span class="close-btn" onclick="toggleBox('ipArgumentative')">✖</span><p>💬 An argumentative essay uses facts and logic to persuade the reader. State your opinion clearly and back it up with reasons and examples.</p></div>
+
+  </div>
+</body>
+</html>
